@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>KS</title>
+<meta name="description" content="Software engineer specialising in cloud infrastructure, distributed systems, and developer tooling."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Syne:wght@400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#fafaf8;
+  --bg2:#f2f1ed;
+  --line:#e2e0d8;
+  --ink:#1a1916;
+  --ink2:#6b6860;
+  --ink3:#a09e98;
+  --accent:#1a1916;
+  --gold:#c9a84c;
+  --green:#2d6a4f;
+  --green-lt:#e8f5ee;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'Syne',system-ui,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+  --max:1120px;
+  --gutter:2.5rem;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+
+/* ── Grid Lines ── */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size:80px 80px;
+  opacity:0.35;
+  pointer-events:none;
+  z-index:0;
+}
+
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter);position:relative;z-index:1}
+
+/* ── NAV ── */
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(250,250,248,0.88);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+nav{
+  display:flex;align-items:center;justify-content:space-between;
+  height:64px;
+}
+.logo{
+  font-family:var(--serif);font-size:1.1rem;font-weight:400;
+  color:var(--ink);text-decoration:none;letter-spacing:-0.01em;
+}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{
+  font-family:var(--mono);font-size:0.7rem;color:var(--ink2);
+  text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;
+  transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{
+  font-family:var(--mono);font-size:0.7rem;letter-spacing:0.1em;
+  text-transform:uppercase;padding:0.55rem 1.25rem;
+  background:var(--ink);color:#fff;text-decoration:none;
+  border-radius:2px;transition:opacity 0.2s;
+}
+.nav-cta:hover{opacity:0.75}
+
+/* ── HERO ── */
+.hero{
+  min-height:calc(100vh - 64px);
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:4rem;
+  padding:5rem 0;
+}
+.hero-left{animation:slideUp 0.8s ease both}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  font-family:var(--mono);font-size:0.7rem;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--green);margin-bottom:2rem;
+}
+.hero-eyebrow::before{
+  content:'';display:block;width:2rem;height:1px;background:var(--green);
+}
+.hero h1{
+  font-family:var(--serif);font-size:clamp(2.8rem,4.5vw,4.2rem);
+  font-weight:400;line-height:1.1;letter-spacing:-0.02em;
+  color:var(--ink);margin-bottom:1.75rem;
+}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{
+  font-size:1rem;color:var(--ink2);line-height:1.8;
+  max-width:440px;margin-bottom:2.5rem;
+}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  font-family:var(--mono);font-size:0.72rem;letter-spacing:0.08em;
+  text-transform:uppercase;text-decoration:none;
+  padding:0.75rem 1.6rem;border-radius:2px;transition:all 0.2s;
+}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#333}
+.btn-outline{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn-outline:hover{border-color:var(--ink)}
+
+.hero-right{
+  animation:slideUp 0.8s 0.15s ease both;
+  display:flex;flex-direction:column;gap:1rem;
+}
+.stat-card{
+  background:#fff;border:1px solid var(--line);border-radius:4px;
+  padding:1.5rem 1.75rem;
+  display:flex;align-items:flex-start;gap:1.25rem;
+}
+.stat-icon{
+  width:40px;height:40px;border-radius:3px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;font-size:1rem;
+}
+.stat-icon.g{background:var(--green-lt);color:var(--green)}
+.stat-icon.a{background:#fef9ee;color:var(--gold)}
+.stat-icon.b{background:#eef3ff;color:#3b5bdb}
+.stat-num{font-family:var(--serif);font-size:1.75rem;font-weight:400;line-height:1;margin-bottom:0.25rem}
+.stat-label{font-family:var(--mono);font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink2)}
+
+/* ── SECTIONS ── */
+section{padding:6rem 0;border-top:1px solid var(--line)}
+.sec-header{display:flex;align-items:baseline;gap:1rem;margin-bottom:4rem}
+.sec-num{font-family:var(--mono);font-size:0.68rem;color:var(--ink3);letter-spacing:0.12em}
+.sec-title{font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.5rem);font-weight:400;letter-spacing:-0.02em}
+
+/* ── ABOUT ── */
+.about-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:5rem;align-items:start}
+.about-body p{font-size:0.95rem;color:var(--ink2);line-height:1.9;margin-bottom:1.1rem}
+.about-body p strong{color:var(--ink);font-weight:500}
+.about-aside{}
+.skill-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0.9rem 0;border-bottom:1px solid var(--line);
+}
+.skill-row:first-child{border-top:1px solid var(--line)}
+.skill-name{font-family:var(--mono);font-size:0.78rem;color:var(--ink)}
+.skill-pct{font-family:var(--mono);font-size:0.68rem;color:var(--ink3)}
+.skill-track{
+  width:120px;height:2px;background:var(--line);
+  border-radius:2px;overflow:hidden;margin:0 1rem;flex:1;max-width:100px;
+}
+.skill-fill{height:100%;background:var(--ink);border-radius:2px;transform-origin:left;transform:scaleX(0);transition:transform 1s ease}
+
+/* ── WORK ── */
+.project{
+  display:grid;grid-template-columns:auto 1fr auto;
+  align-items:start;gap:2rem;
+  padding:2.5rem 0;border-bottom:1px solid var(--line);
+  transition:background 0.2s;position:relative;
+}
+.project:first-child{border-top:1px solid var(--line)}
+.project-num{
+  font-family:var(--mono);font-size:0.65rem;color:var(--ink3);
+  letter-spacing:0.1em;padding-top:0.25rem;min-width:2rem;
+}
+.project-body{}
+.project-title{
+  font-family:var(--serif);font-size:1.4rem;font-weight:400;
+  color:var(--ink);margin-bottom:0.5rem;letter-spacing:-0.01em;
+}
+.project-desc{font-size:0.88rem;color:var(--ink2);line-height:1.75;margin-bottom:1rem}
+.tags{display:flex;flex-wrap:wrap;gap:0.4rem}
+.tag{
+  font-family:var(--mono);font-size:0.65rem;letter-spacing:0.06em;
+  padding:0.2rem 0.65rem;background:var(--bg2);color:var(--ink2);
+  border-radius:2px;
+}
+.project-arrow{
+  font-size:1.2rem;color:var(--line);padding-top:0.25rem;
+  transition:color 0.2s,transform 0.2s;
+}
+.project:hover .project-arrow{color:var(--ink);transform:translate(3px,-3px)}
+
+/* ── TIMELINE ── */
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{
+  content:'';position:absolute;left:0;top:0.5rem;bottom:0;
+  width:1px;background:var(--line);
+}
+.tl-item{
+  position:relative;padding:0 0 2.5rem 2rem;
+}
+.tl-dot{
+  position:absolute;left:-2.5rem;top:0.45rem;
+  width:6px;height:6px;border-radius:50%;
+  background:#fff;border:2px solid var(--ink);
+}
+.tl-date{font-family:var(--mono);font-size:0.68rem;color:var(--ink3);letter-spacing:0.1em;margin-bottom:0.4rem}
+.tl-role{font-family:var(--serif);font-size:1.15rem;font-weight:400;color:var(--ink);margin-bottom:0.15rem}
+.tl-company{font-family:var(--mono);font-size:0.75rem;color:var(--gold)}
+.tl-desc{font-size:0.85rem;color:var(--ink2);line-height:1.75;margin-top:0.6rem}
+
+/* ── WRITING ── */
+.post{
+  display:flex;align-items:baseline;justify-content:space-between;gap:2rem;
+  padding:1.4rem 0;border-bottom:1px solid var(--line);
+  text-decoration:none;cursor:pointer;
+  transition:padding-left 0.25s;
+}
+.post:first-child{border-top:1px solid var(--line)}
+.post:hover{padding-left:1rem}
+.post-title{font-family:var(--serif);font-size:1.05rem;font-weight:400;color:var(--ink)}
+.post-date{font-family:var(--mono);font-size:0.68rem;color:var(--ink3);white-space:nowrap}
+
+/* ── CONTACT ── */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.contact-intro h2{
+  font-family:var(--serif);font-size:clamp(2rem,3vw,2.8rem);
+  font-weight:400;letter-spacing:-0.02em;margin-bottom:1rem;
+}
+.contact-intro p{font-size:0.92rem;color:var(--ink2);line-height:1.85;margin-bottom:2rem}
+.contact-links{display:flex;flex-direction:column;gap:0.5rem}
+.clink{
+  display:flex;align-items:center;gap:1rem;
+  padding:1.1rem 1.25rem;background:#fff;
+  border:1px solid var(--line);border-radius:3px;
+  text-decoration:none;transition:border-color 0.2s,transform 0.15s;
+}
+.clink:hover{border-color:var(--ink);transform:translateX(4px)}
+.clink-icon{
+  width:32px;height:32px;border-radius:2px;
+  background:var(--bg2);display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:0.65rem;color:var(--ink2);flex-shrink:0;
+}
+.clink-text{}
+.clink-label{font-family:var(--mono);font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink2);margin-bottom:0.1rem}
+.clink-value{font-size:0.88rem;color:var(--ink)}
+
+/* ── FOOTER ── */
+footer{
+  border-top:1px solid var(--line);padding:2rem 0;
+  display:flex;align-items:center;justify-content:space-between;
+  position:relative;z-index:1;
+}
+.footer-copy{font-family:var(--mono);font-size:0.68rem;color:var(--ink3);letter-spacing:0.06em}
+.footer-stack{display:flex;gap:1rem}
+.footer-stack span{
+  font-family:var(--mono);font-size:0.65rem;
+  padding:0.2rem 0.6rem;border:1px solid var(--line);color:var(--ink3);border-radius:2px;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes slideUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:1;transform:translateY(0);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  :root{--gutter:1.5rem}
+  .hero{grid-template-columns:1fr;min-height:auto;padding:3rem 0}
+  .hero-right{display:none}
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:2.5rem}
+  .project{grid-template-columns:auto 1fr}
+  .project-arrow{display:none}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header>
+<div class="wrap">
+<nav>
+  <a class="logo" href="#">K<span>.</span>S</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#writing">Writing</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Hire me →</a>
+</nav>
+</div>
+</header>
+
+<!-- HERO -->
+<div class="wrap">
+<div class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Open to opportunities</p>
+    <h1>I build systems<br/>that <em>scale</em> and<br/>engineers trust.</h1>
+    <p class="hero-sub">
+      Software engineer with 6+ years specialising in cloud infrastructure,
+      distributed systems, and developer tooling. Based in India, working globally.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-dark" href="#work">View my work →</a>
+      <a class="btn btn-outline" href="#contact">Get in touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-card">
+      <div class="stat-icon g">⚡</div>
+      <div>
+        <div class="stat-num">2M+</div>
+        <div class="stat-label">Daily transactions processed</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon a">☁️</div>
+      <div>
+        <div class="stat-num">6 yrs</div>
+        <div class="stat-label">Cloud & infra experience</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon b">🔧</div>
+      <div>
+        <div class="stat-num">12+</div>
+        <div class="stat-label">Production systems shipped</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="wrap reveal">
+  <div class="sec-header">
+    <span class="sec-num">01 —</span>
+    <h2 class="sec-title">About me</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-body">
+      <p>I'm a software engineer who thrives at the intersection of <strong>cloud infrastructure</strong> and <strong>backend systems</strong>. Currently leading payments infrastructure at a fintech startup, where I own a pipeline processing over two million transactions daily.</p>
+      <p>I hold a Computer Science degree from IIT Bombay and have spent the better part of a decade thinking deeply about <strong>distributed consensus</strong>, fault-tolerant systems, and the quiet art of making things stay up.</p>
+      <p>When I'm not writing Go or fighting YAML, I'm writing about the systems decisions I've made — the good ones, the bad ones, and the ones that paged me at 3am.</p>
+    </div>
+    <div class="about-aside">
+      <div class="skill-row"><span class="skill-name">Go / Rust</span><div class="skill-track"><div class="skill-fill" data-w="90"></div></div><span class="skill-pct">90%</span></div>
+      <div class="skill-row"><span class="skill-name">AWS / GCP</span><div class="skill-track"><div class="skill-fill" data-w="85"></div></div><span class="skill-pct">85%</span></div>
+      <div class="skill-row"><span class="skill-name">Kubernetes</span><div class="skill-track"><div class="skill-fill" data-w="80"></div></div><span class="skill-pct">80%</span></div>
+      <div class="skill-row"><span class="skill-name">PostgreSQL</span><div class="skill-track"><div class="skill-fill" data-w="88"></div></div><span class="skill-pct">88%</span></div>
+      <div class="skill-row"><span class="skill-name">Terraform</span><div class="skill-track"><div class="skill-fill" data-w="78"></div></div><span class="skill-pct">78%</span></div>
+      <div class="skill-row"><span class="skill-name">TypeScript</span><div class="skill-track"><div class="skill-fill" data-w="70"></div></div><span class="skill-pct">70%</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+<div class="wrap reveal">
+  <div class="sec-header">
+    <span class="sec-num">02 —</span>
+    <h2 class="sec-title">Selected work</h2>
+  </div>
+
+  <div class="project">
+    <span class="project-num">001</span>
+    <div class="project-body">
+      <h3 class="project-title">Raft-KV</h3>
+      <p class="project-desc">A distributed key-value store built from scratch implementing the Raft consensus algorithm. Handles leader election, log replication, and cluster membership changes. Benchmarks at 40k ops/sec on commodity hardware with strong consistency guarantees.</p>
+      <div class="tags"><span class="tag">Go</span><span class="tag">Raft</span><span class="tag">gRPC</span><span class="tag">Open Source</span></div>
+    </div>
+    <span class="project-arrow">↗</span>
+  </div>
+
+  <div class="project">
+    <span class="project-num">002</span>
+    <div class="project-body">
+      <h3 class="project-title">PayStream</h3>
+      <p class="project-desc">Real-time payment event processing pipeline processing 2M+ daily transactions with sub-50ms P99 latency. Built on event sourcing with idempotent consumers to guarantee exactly-once delivery even under partial failures.</p>
+      <div class="tags"><span class="tag">Kafka</span><span class="tag">Go</span><span class="tag">DynamoDB</span><span class="tag">AWS Lambda</span></div>
+    </div>
+    <span class="project-arrow">↗</span>
+  </div>
+
+  <div class="project">
+    <span class="project-num">003</span>
+    <div class="project-body">
+      <h3 class="project-title">Infra Autopilot</h3>
+      <p class="project-desc">CLI tool that analyses an AWS account and generates accurate Terraform modules for existing infrastructure. Reduced cloud costs by 31% at my current company by automatically surfacing orphaned and idle resources.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">Terraform</span><span class="tag">AWS SDK</span><span class="tag">CLI</span></div>
+    </div>
+    <span class="project-arrow">↗</span>
+  </div>
+
+  <div class="project">
+    <span class="project-num">004</span>
+    <div class="project-body">
+      <h3 class="project-title">ObserveKit</h3>
+      <p class="project-desc">Lightweight observability SDK for Go services. Wraps OpenTelemetry with sensible defaults, auto-instruments HTTP and gRPC handlers, and ships structured logs, traces and metrics with a single import.</p>
+      <div class="tags"><span class="tag">Go</span><span class="tag">OpenTelemetry</span><span class="tag">Prometheus</span><span class="tag">Jaeger</span></div>
+    </div>
+    <span class="project-arrow">↗</span>
+  </div>
+</div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+<div class="wrap reveal">
+  <div class="sec-header">
+    <span class="sec-num">03 —</span>
+    <h2 class="sec-title">Experience</h2>
+  </div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2022 — Present</div>
+      <div class="tl-role">Senior Software Engineer</div>
+      <div class="tl-company">FinServe Technologies</div>
+      <p class="tl-desc">Own the payments infrastructure processing 2M+ daily transactions. Reduced P99 latency from 320ms to 47ms. Led a team of 4 engineers through a complete re-architecture of the settlement engine.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2020 — 2022</div>
+      <div class="tl-role">Backend Engineer</div>
+      <div class="tl-company">HealthData Platform</div>
+      <p class="tl-desc">Built HIPAA-compliant data pipelines processing medical records for 500+ hospital integrations. Designed the ETL framework that became the foundation for all subsequent integrations.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2018 — 2020</div>
+      <div class="tl-role">Software Engineer</div>
+      <div class="tl-company">Infosys</div>
+      <p class="tl-desc">Worked on large-scale microservices migration for a Fortune 500 client. Migrated 40+ services from monolith to Kubernetes with zero downtime deployments.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2014 — 2018</div>
+      <div class="tl-role">B.Tech, Computer Science</div>
+      <div class="tl-company">IIT Bombay</div>
+      <p class="tl-desc">Graduated with distinction. Thesis on Byzantine fault-tolerant consensus in asynchronous networks. Interned at Goldman Sachs and Microsoft Research.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- WRITING -->
+<section id="writing">
+<div class="wrap reveal">
+  <div class="sec-header">
+    <span class="sec-num">04 —</span>
+    <h2 class="sec-title">Writing</h2>
+  </div>
+  <div>
+    <a class="post" href="#">
+      <span class="post-title">Why Raft is harder than Paxos to get right</span>
+      <span class="post-date">Nov 2024</span>
+    </a>
+    <a class="post" href="#">
+      <span class="post-title">Exactly-once delivery is a lie (and what to do about it)</span>
+      <span class="post-date">Sep 2024</span>
+    </a>
+    <a class="post" href="#">
+      <span class="post-title">The hidden cost of Kubernetes: a post-mortem</span>
+      <span class="post-date">Jul 2024</span>
+    </a>
+    <a class="post" href="#">
+      <span class="post-title">Postgres LISTEN/NOTIFY is underrated</span>
+      <span class="post-date">May 2024</span>
+    </a>
+    <a class="post" href="#">
+      <span class="post-title">Zero-downtime schema migrations at scale</span>
+      <span class="post-date">Mar 2024</span>
+    </a>
+  </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="wrap reveal">
+  <div class="sec-header">
+    <span class="sec-num">05 —</span>
+    <h2 class="sec-title">Get in touch</h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-intro">
+      <h2>Let's build<br/>something great.</h2>
+      <p>Open to senior engineering roles, infrastructure consulting, and technical advisory. I respond to every genuine message within 24 hours.</p>
+      <a class="btn btn-dark" href="mailto:kishan@example.com">Send me an email →</a>
+    </div>
+    <div class="contact-links">
+      <a class="clink" href="mailto:kishan@example.com">
+        <div class="clink-icon">@</div>
+        <div class="clink-text">
+          <div class="clink-label">Email</div>
+          <div class="clink-value">kishan@example.com</div>
+        </div>
+      </a>
+      <a class="clink" href="https://github.com" target="_blank" rel="noopener">
+        <div class="clink-icon">GH</div>
+        <div class="clink-text">
+          <div class="clink-label">GitHub</div>
+          <div class="clink-value">github.com/kishanmiskin</div>
+        </div>
+      </a>
+      <a class="clink" href="https://linkedin.com" target="_blank" rel="noopener">
+        <div class="clink-icon">in</div>
+        <div class="clink-text">
+          <div class="clink-label">LinkedIn</div>
+          <div class="clink-value">linkedin.com/in/kishanmiskin</div>
+        </div>
+      </a>
+      <a class="clink" href="https://twitter.com" target="_blank" rel="noopener">
+        <div class="clink-icon">𝕏</div>
+        <div class="clink-text">
+          <div class="clink-label">Twitter / X</div>
+          <div class="clink-value">@kishan_dev</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<div class="wrap">
+<footer>
+  <p class="footer-copy">© 2024 Kishan Miskin — All rights reserved</p>
+  <div class="footer-stack">
+    <span>AWS S3</span>
+    <span>CloudFront</span>
+    <span>Terraform</span>
+  </div>
+</footer>
+</div>
+
+<script>
+// Scroll reveal
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in') })
+},{threshold:0.1})
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el))
+
+// Skill bars
+const sr = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.skill-fill').forEach(bar => {
+        bar.style.transform = `scaleX(${bar.dataset.w/100})`
+      })
+    }
+  })
+},{threshold:0.3})
+document.querySelectorAll('.about-aside').forEach(el => sr.observe(el))
+</script>
+</body>
+</html>
